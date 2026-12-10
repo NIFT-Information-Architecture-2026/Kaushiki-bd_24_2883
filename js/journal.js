@@ -8,28 +8,56 @@ let activeMediaFilter = 'All';  // 'All', 'Photo', 'Video'
 let journalCalYear = 2026;
 let journalCalMonth = 9; // October (0-indexed)
 
-function openJournalDetail(entry) {
+function openJournalDetail(entry, direction = 'vertical') {
   const modal = document.getElementById('modal-journal-detail');
-  if (!modal || !entry) return;
+  const scrollContainer = document.getElementById('journal-detail-scroll-container');
+  const modeLabel = document.getElementById('journal-detail-mode-label');
+  if (!modal || !scrollContainer || !entry) return;
 
-  const dateEl = document.getElementById('journal-detail-date');
-  const titleEl = document.getElementById('journal-detail-title');
-  const bodyEl = document.getElementById('journal-detail-body');
-  const mediaWrap = document.getElementById('journal-detail-media-wrap');
-  const imgEl = document.getElementById('journal-detail-img');
+  const entries = window.appState.getJournalEntries();
+  const isHorizontal = direction === 'horizontal';
 
-  if (dateEl) dateEl.textContent = entry.fullDate || `${entry.dateNum} OCT 2026`;
-  if (titleEl) titleEl.textContent = entry.title || '';
-  if (bodyEl) bodyEl.textContent = entry.snippet || '';
-
-  if (entry.mediaUrl && mediaWrap && imgEl) {
-    imgEl.src = entry.mediaUrl;
-    mediaWrap.style.display = 'block';
-  } else if (mediaWrap) {
-    mediaWrap.style.display = 'none';
+  if (modeLabel) {
+    modeLabel.textContent = isHorizontal ? 'MEDIA GALLERY (SWIPE →)' : 'MY JOURNAL (SCROLL ↓)';
   }
 
+  scrollContainer.style.cssText = isHorizontal
+    ? 'display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; scroll-behavior: smooth; padding-bottom: 8px;'
+    : 'display: flex; flex-direction: column; max-height: 68vh; overflow-y: auto; gap: 24px; scroll-behavior: smooth; padding-right: 4px;';
+
+  scrollContainer.innerHTML = '';
+
+  entries.forEach(item => {
+    const slide = document.createElement('div');
+    slide.dataset.entryId = item.id;
+    slide.style.cssText = isHorizontal
+      ? 'flex: 0 0 100%; scroll-snap-align: start; min-width: 100%;'
+      : 'padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);';
+
+    slide.innerHTML = `
+      <div style="font-size: 11px; font-weight: 700; letter-spacing: 0.1em; color: var(--text-secondary); margin-bottom: 10px; text-transform: uppercase;">
+        ${item.fullDate || `${item.dateNum} OCT 2026`}
+      </div>
+      ${item.mediaUrl ? `
+        <div style="margin-bottom: 14px; border-radius: var(--radius-md); overflow: hidden;">
+          <img src="${item.mediaUrl}" alt="${item.title}" style="width: 100%; max-height: 260px; object-fit: cover; display: block;">
+        </div>
+      ` : ''}
+      <h3 class="font-editorial" style="font-size: 22px; font-weight: 700; color: var(--text-primary); margin-bottom: 8px;">${item.title || ''}</h3>
+      <p style="font-size: 14px; line-height: 1.65; color: var(--text-primary); white-space: pre-line;">${item.snippet || ''}</p>
+    `;
+    scrollContainer.appendChild(slide);
+  });
+
   modal.classList.add('open');
+
+  // Scroll to the clicked entry
+  setTimeout(() => {
+    const targetSlide = scrollContainer.querySelector(`[data-entry-id="${entry.id}"]`);
+    if (targetSlide) {
+      targetSlide.scrollIntoView({ behavior: 'instant', block: 'start', inline: 'start' });
+    }
+  }, 40);
 }
 
 function setupJournal() {
@@ -208,7 +236,7 @@ function renderJournalMedia() {
         <span style="font-size: 9px; opacity: 0.8; text-transform: uppercase;">${item.mediaType}</span>
       </div>
     `;
-    card.addEventListener('click', () => openJournalDetail(item));
+    card.addEventListener('click', () => openJournalDetail(item, 'horizontal'));
     container.appendChild(card);
   });
 }
