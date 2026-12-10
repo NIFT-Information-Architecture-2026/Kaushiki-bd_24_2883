@@ -317,7 +317,7 @@ body.theme-night .btn-wind-up {
 
 .calendar-day-cell.has-milestone {
   background-color: var(--surface-card);
-  box-shadow: 0 0 0 1.5px var(--accent-glow-night);
+  box-shadow: 0 0 0 1.5px var(--accent-secondary, #D9A441);
 }
 
 .calendar-day-cell.selected {

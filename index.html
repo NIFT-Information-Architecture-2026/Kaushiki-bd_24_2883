@@ -32,46 +32,19 @@
         </div>
       </header>
 
-      <!-- October Week Date Slider -->
+      <!-- Week Date Slider -->
       <div class="week-slider-container">
         <div class="month-badge-pill">
-          <span>OCTOBER</span>
+          <span id="main-month-label">DECEMBER</span>
         </div>
-        <div class="week-days-row">
-          <div class="day-pill-item">
-            <span class="day-name">Mon</span>
-            <span class="day-number">12</span>
-          </div>
-          <div class="day-pill-item">
-            <span class="day-name">Tue</span>
-            <span class="day-number">13</span>
-          </div>
-          <div class="day-pill-item">
-            <span class="day-name">Wed</span>
-            <span class="day-number">14</span>
-          </div>
-          <div class="day-pill-item active">
-            <span class="day-name">Thu</span>
-            <span class="day-number">15</span>
-          </div>
-          <div class="day-pill-item">
-            <span class="day-name">Fri</span>
-            <span class="day-number">16</span>
-          </div>
-          <div class="day-pill-item">
-            <span class="day-name">Sat</span>
-            <span class="day-number">17</span>
-          </div>
-          <div class="day-pill-item">
-            <span class="day-name">Sun</span>
-            <span class="day-number">18</span>
-          </div>
+        <div id="main-week-days-row" class="week-days-row">
+          <!-- Populated dynamically by js/tasks.js -->
         </div>
       </div>
 
       <!-- Daily Agenda Section -->
       <div class="agenda-section">
-        <h2 class="date-section-header">Thursday, 15th</h2>
+        <h2 id="main-date-header" class="date-section-header">Thursday, 10th</h2>
         <div id="main-tasks-container">
           <!-- Populated by js/tasks.js -->
         </div>
@@ -151,25 +124,10 @@
 
       <!-- Date & Quick Add Pill Header -->
       <div style="padding: 0 20px 14px;">
-        <p style="font-family: var(--font-editorial); font-size: 18px; font-weight: 600; margin-bottom: 12px;">Thrus. 15th October</p>
+        <p id="scheduled-date-header" style="font-family: var(--font-editorial); font-size: 18px; font-weight: 600; margin-bottom: 12px;">Thursday, 10th December</p>
         <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
           <div id="scheduled-day-pills" style="display: flex; gap: 6px; flex: 1;">
-            <div class="day-pill-item" style="border: 1px solid var(--border-subtle); padding: 4px 6px;">
-              <span class="day-name">Mon</span>
-              <span style="font-size: 12px; font-weight: 600;">12</span>
-            </div>
-            <div class="day-pill-item" style="border: 1px solid var(--border-subtle); padding: 4px 6px;">
-              <span class="day-name">Tue</span>
-              <span style="font-size: 12px; font-weight: 600;">13</span>
-            </div>
-            <div class="day-pill-item" style="border: 1px solid var(--border-subtle); padding: 4px 6px;">
-              <span class="day-name">Wed</span>
-              <span style="font-size: 12px; font-weight: 600;">14</span>
-            </div>
-            <div class="day-pill-item active" style="border: 1px solid var(--border-subtle); padding: 4px 6px;">
-              <span class="day-name">Thu</span>
-              <span style="font-size: 12px; font-weight: 600;">15</span>
-            </div>
+            <!-- Populated dynamically by js/scheduled.js -->
           </div>
           <button id="btn-scheduled-quick-add" class="header-icon-btn" style="background-color: var(--accent-day); color: #fff; width: 36px; height: 36px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -210,7 +168,7 @@
       <div class="jar-canvas-container">
         <!-- Date Subheader & Edit Colors Pencil -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-          <span style="font-family: var(--font-editorial); font-size: 16px; font-weight: 600;">THRUS. 15th OCT</span>
+          <span id="jar-date-label" style="font-family: var(--font-editorial); font-size: 16px; font-weight: 600;">THU. 10th DEC</span>
           <button id="btn-edit-colors" class="header-icon-btn" title="Edit pastel mood colors" style="width: 32px; height: 32px;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20h9"></path>
@@ -221,8 +179,8 @@
 
         <!-- Tactile Sticky Note Editor (Unlined, Clean Pastel Canvas) -->
         <div id="jar-sticky-note" class="sticky-note-editor">
-          <input type="text" id="jar-input-heading" class="sticky-input-heading" placeholder="Heading (e.g. Good Presentation Day)">
-          <textarea id="jar-input-body" class="sticky-input-body" placeholder="Write your positive moment, win, or quiet gratitude here..."></textarea>
+          <input type="text" id="jar-input-heading" class="sticky-input-heading" placeholder="Heading">
+          <textarea id="jar-input-body" class="sticky-input-body" placeholder="Text"></textarea>
         </div>
 
         <!-- Mood Selector Bar ("READ ME WHEN") -->
@@ -262,15 +220,30 @@
 
         <!-- Illustrated Glass Jar Container -->
         <div class="jar-visual-stage">
-          <div class="glass-jar-svg-container">
-            <!-- Glass Jar SVG Outline -->
-            <svg viewBox="0 0 100 130" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2.5" style="color: var(--text-primary); opacity: 0.85;">
-              <!-- Jar Lid -->
-              <rect x="30" y="4" width="40" height="8" rx="3" stroke-width="2"/>
+          <div class="glass-jar-svg-container" style="width: 150px; height: 185px;">
+            <!-- Glass Jar SVG Matching Reference (Wooden Lid, Twine Bow, Tag & Botanical Detail) -->
+            <svg viewBox="0 0 120 150" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Wooden / Cork Lid -->
+              <rect x="33" y="6" width="54" height="12" rx="4" fill="#C9A87C" stroke="var(--text-primary)" stroke-width="2"/>
+              <line x1="33" y1="12" x2="87" y2="12" stroke="var(--text-primary)" stroke-width="1" opacity="0.4"/>
               <!-- Jar Neck -->
-              <path d="M35 12 L35 20 Q35 24 25 30 L16 42 Q10 50 10 65 L10 115 Q10 124 20 124 L80 124 Q90 124 90 115 L90 65 Q90 50 84 42 L75 30 Q65 24 65 20 L65 12" />
+              <path d="M38 18 L38 25 C38 29 22 36 20 48 L20 130 C20 140 28 144 40 144 L80 144 C92 144 100 140 100 130 L100 48 C98 36 82 29 82 25 L82 18" fill="rgba(255,255,255,0.22)" stroke="var(--text-primary)" stroke-width="2"/>
+              <!-- Twine / String around neck -->
+              <path d="M37 24 Q60 28 83 24" stroke="#8C6239" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Cute Bow on right -->
+              <path d="M78 24 C84 18, 90 22, 82 26 C88 28, 84 34, 78 26" stroke="#8C6239" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <!-- Hanging Kraft Tag -->
+              <g transform="translate(78, 28) rotate(-8)">
+                <path d="M0 0 L14 0 L16 24 L2 24 Z" fill="#F5E6C8" stroke="var(--text-primary)" stroke-width="1.5" stroke-linejoin="round"/>
+                <circle cx="8" cy="4" r="1.5" fill="var(--text-primary)"/>
+                <path d="M8 12 C8 10.5 6 10.5 6 12 C6 13.5 8 15 8 15 C8 15 10 13.5 10 12 C10 10.5 8 10.5 8 12 Z" fill="#D98A8A"/>
+              </g>
               <!-- Glass Sheen Highlights -->
-              <path d="M18 55 Q18 112 25 116" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.4"/>
+              <path d="M27 56 Q26 126 33 134" stroke="var(--text-primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.22"/>
+              <path d="M93 58 L93 90" stroke="var(--text-primary)" stroke-width="1.5" stroke-linecap="round" opacity="0.15"/>
+              <!-- Subtle Botanical Leaf & Heart Accent -->
+              <path d="M24 128 Q30 116 36 126 Q30 130 24 128 Z" fill="#A3C4A8" opacity="0.65"/>
+              <path d="M26 122 Q28 110 34 114 Q32 122 26 122 Z" fill="#8FB596" opacity="0.65"/>
             </svg>
             <!-- Stack of Folded Pastel Notes -->
             <div id="jar-notes-stack"></div>
@@ -357,29 +330,15 @@
         <form id="form-add-task">
           <div class="form-group">
             <label class="form-label" for="input-task-title">Task Title</label>
-            <input type="text" id="input-task-title" class="form-input-text" placeholder="e.g. Clean Room" required>
+            <input type="text" id="input-task-title" class="form-input-text" placeholder="" required>
           </div>
 
           <div class="form-group">
             <label class="form-label">On (Date, Month, Year)</label>
             <div class="form-row-flex">
-              <select id="select-task-date" class="form-select">
-                <option value="15" selected>15</option>
-                <option value="16">16</option>
-                <option value="17">17</option>
-                <option value="18">18</option>
-                <option value="19">19</option>
-                <option value="20">20</option>
-              </select>
-              <select id="select-task-month" class="form-select">
-                <option value="10" selected>OCT</option>
-                <option value="11">NOV</option>
-                <option value="12">DEC</option>
-              </select>
-              <select id="select-task-year" class="form-select">
-                <option value="2026" selected>2026</option>
-                <option value="2027">2027</option>
-              </select>
+              <select id="select-task-date" class="form-select"></select>
+              <select id="select-task-month" class="form-select"></select>
+              <select id="select-task-year" class="form-select"></select>
             </div>
           </div>
 
@@ -477,15 +436,53 @@
         <div class="modal-sheet-handle"></div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
           <h3 class="screen-title">MARK A DATE</h3>
-          <button class="header-icon-btn" style="width: 32px; height: 32px;" onclick="document.getElementById('modal-mark-date').classList.remove('open');">✕</button>
+          <button id="btn-close-mark-date" class="header-icon-btn" style="width: 32px; height: 32px;">✕</button>
         </div>
-        <form id="form-mark-date" onsubmit="event.preventDefault(); const t = document.getElementById('input-milestone-title').value; if(t){ const m = window.appState.getMilestones(); m.push({id:'m-'+Date.now(), date:'2026-10-17', dayName:'Sat', dayNum:'17', title:t}); window.appState.saveMilestones(m); document.getElementById('modal-mark-date').classList.remove('open'); window.renderCalendar(); }">
+        <form id="form-mark-date">
+          <p id="mark-date-selected-label" style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px; font-weight: 600;"></p>
           <div class="form-group">
-            <label class="form-label">Event / Holiday Title</label>
-            <input type="text" id="input-milestone-title" class="form-input-text" placeholder="e.g. Swati's Bday & 7th day of Dussehra" required>
+            <label class="form-label" for="input-milestone-title">Event / Holiday Title</label>
+            <input type="text" id="input-milestone-title" class="form-input-text" placeholder="" required>
           </div>
           <button type="submit" class="btn-primary-action btn-editorial">SAVE EVENT</button>
         </form>
+      </div>
+    </div>
+
+    <!-- Modal 6: Profile Modal -->
+    <div id="modal-profile" class="modal-overlay">
+      <div class="modal-sheet-content">
+        <div class="modal-sheet-handle"></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <h3 class="screen-title">PROFILE</h3>
+          <button id="btn-close-profile" class="header-icon-btn" style="width: 32px; height: 32px;">✕</button>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+          <div style="width: 64px; height: 64px; border-radius: 50%; background-color: var(--soft-tint, #EBE1D3); border: 2px solid var(--accent-day); display: flex; align-items: center; justify-content: center; font-family: var(--font-editorial); font-size: 26px; font-weight: 700; color: var(--text-primary); flex-shrink: 0;">
+            K
+          </div>
+          <div>
+            <h4 class="font-editorial" style="font-size: 20px; font-weight: 700; color: var(--text-primary);">Kaushiki Sharma</h4>
+            <p style="font-size: 13px; color: var(--text-secondary);">Fashion Communication • NIFT Hyderabad</p>
+          </div>
+        </div>
+        <div style="background-color: var(--bg-app); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 16px;">
+          <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-size: 13px;">
+            <span style="color: var(--text-secondary); font-weight: 600;">Phone</span>
+            <span style="color: var(--text-primary); font-weight: 500;">+91 98765 43210</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border-subtle); font-size: 13px;">
+            <span style="color: var(--text-secondary); font-weight: 600;">Email</span>
+            <span style="color: var(--text-primary); font-weight: 500;">kaushiki@nift.ac.in</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; padding: 6px 0; font-size: 13px;">
+            <span style="color: var(--text-secondary); font-weight: 600;">Sanctuary Mode</span>
+            <span id="profile-mode-label" style="color: var(--accent-day); font-weight: 600;">Daytime (Warm Paper)</span>
+          </div>
+        </div>
+        <p style="font-size: 11px; color: var(--text-secondary); text-align: center;">
+          Tip: Double-click or hold the <strong>K</strong> icon for 2 seconds to switch between Light &amp; Dark mode.
+        </p>
       </div>
     </div>
 

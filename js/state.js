@@ -12,13 +12,23 @@ const STORAGE_KEYS = {
   THEME_MODE: 'sanctuary_theme_mode'
 };
 
+function getTodayDateStr() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const d = String(now.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+const TODAY_STR = getTodayDateStr();
+
 // Initial Sample Data Matching User's Sketches & Direction
 const INITIAL_DATA = {
   tasks: [
     {
       id: 'task-1',
       title: 'Zoom meeting for TSR Presentation',
-      date: '2026-10-15',
+      date: TODAY_STR,
       timeSlot: '11:00\n12:00\n01:00',
       startTime: '11:00 AM',
       endTime: '01:00 PM',
@@ -28,7 +38,7 @@ const INITIAL_DATA = {
     {
       id: 'task-2',
       title: 'Explore Blender',
-      date: '2026-10-15',
+      date: TODAY_STR,
       timeSlot: '03:00',
       startTime: '03:00 PM',
       endTime: '04:30 PM',
@@ -38,7 +48,7 @@ const INITIAL_DATA = {
     {
       id: 'task-3',
       title: 'Laundry',
-      date: '2026-10-15',
+      date: TODAY_STR,
       timeSlot: '07:00',
       startTime: '07:00 PM',
       endTime: '08:00 PM',
@@ -49,7 +59,7 @@ const INITIAL_DATA = {
     {
       id: 'task-4',
       title: 'Budget Review',
-      date: '2026-10-15',
+      date: TODAY_STR,
       timeSlot: '7:30 pm',
       startTime: '07:30 PM',
       endTime: '08:00 PM',
@@ -59,7 +69,7 @@ const INITIAL_DATA = {
     {
       id: 'task-5',
       title: 'Work on TBR Presentation',
-      date: '2026-10-15',
+      date: TODAY_STR,
       timeSlot: '11:00 pm\n12:00 am\n01:00 am',
       startTime: '11:00 PM',
       endTime: '01:00 AM',
@@ -69,7 +79,7 @@ const INITIAL_DATA = {
     {
       id: 'task-6',
       title: 'Finish MTA PPT',
-      date: '2026-10-15',
+      date: TODAY_STR,
       timeSlot: '02:00 am',
       startTime: '02:00 AM',
       endTime: '03:00 AM',

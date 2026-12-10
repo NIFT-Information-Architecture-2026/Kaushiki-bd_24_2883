@@ -4,20 +4,23 @@
    ========================================================================== */
 
 :root {
-  /* Daytime Mode (Minimalist & Sleek) */
-  --bg-app: #FAF9F6;
+  /* Daytime Mode (Warm Paper & Terracotta Palette) */
+  --bg-app: #F5F1EA;
   --surface-card: #FFFFFF;
-  --surface-completed: #EAEAE7;
-  --border-subtle: #E2E1DD;
-  --border-hover: #C5C3BD;
-  --text-primary: #1C1917;
-  --text-secondary: #78716C;
-  --text-completed: #A8A29E;
-  --accent-day: #1C1917;
-  --dock-bg: rgba(255, 255, 255, 0.88);
-  --dock-border: rgba(226, 225, 221, 0.8);
-  --shadow-card: 0 2px 10px rgba(28, 25, 23, 0.04);
-  --shadow-dock: 0 -4px 24px rgba(28, 25, 23, 0.08);
+  --surface-completed: #EBE1D3;
+  --border-subtle: #DDD5C8;
+  --border-hover: #C5BCB0;
+  --text-primary: #1F1B16;
+  --text-secondary: #75716B;
+  --text-completed: #75716B;
+  --accent-day: #B85A36;
+  --accent-secondary: #D9A441;
+  --soft-tint: #EBE1D3;
+  --text-on-accent: #FFFFFF;
+  --dock-bg: rgba(255, 255, 255, 0.92);
+  --dock-border: rgba(221, 213, 200, 0.85);
+  --shadow-card: 0 2px 10px rgba(31, 27, 22, 0.04);
+  --shadow-dock: 0 -4px 24px rgba(31, 27, 22, 0.08);
 
   /* The 5 Mood Sticky Note Pastel Tokens (Customizable Defaults) */
   --mood-happy: #FDF1BA;      /* Soft Buttercup Yellow */

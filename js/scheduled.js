@@ -3,11 +3,74 @@
    Work-Study-Life Sanctuary
    ========================================================================== */
 
+let selectedScheduledDate = new Date();
+
+function formatScheduledDateStr(dateObj) {
+  const y = dateObj.getFullYear();
+  const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+  const d = String(dateObj.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function renderScheduledHeaderAndPills() {
+  const headerEl = document.getElementById('scheduled-date-header');
+  const pillsContainer = document.getElementById('scheduled-day-pills');
+  if (!pillsContainer) return;
+
+  const dayNamesFull = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const dayNamesShort = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const monthNames = [
+    'January', 'February', 'March', 'April', 'May', 'June',
+    'July', 'August', 'September', 'October', 'November', 'December'
+  ];
+
+  const dNum = selectedScheduledDate.getDate();
+  const suffix = (dNum > 3 && dNum < 21) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[dNum % 10] || 'th');
+  if (headerEl) {
+    headerEl.textContent = `${dayNamesFull[selectedScheduledDate.getDay()]}, ${dNum}${suffix} ${monthNames[selectedScheduledDate.getMonth()]}`;
+  }
+
+  const today = new Date();
+  const selectedStr = formatScheduledDateStr(selectedScheduledDate);
+  pillsContainer.innerHTML = '';
+
+  // Render 4 days ending on today (3 previous days + today)
+  for (let offset = -3; offset <= 0; offset++) {
+    const dayObj = new Date(today);
+    dayObj.setDate(today.getDate() + offset);
+    const dayStr = formatScheduledDateStr(dayObj);
+    const isActive = dayStr === selectedStr;
+
+    const pill = document.createElement('div');
+    pill.className = `day-pill-item ${isActive ? 'active' : ''}`;
+    pill.style.cssText = `
+      border: 1px solid var(--border-subtle);
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+      ${isActive ? 'background-color: var(--soft-tint, #EBE1D3); border-color: var(--border-hover);' : 'background-color: var(--surface-card);'}
+    `;
+    pill.innerHTML = `
+      <span class="day-name">${dayNamesShort[dayObj.getDay()]}</span>
+      <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${dayObj.getDate()}</span>
+    `;
+
+    pill.addEventListener('click', () => {
+      selectedScheduledDate = dayObj;
+      renderScheduledPage();
+    });
+
+    pillsContainer.appendChild(pill);
+  }
+}
+
 function renderScheduledPage() {
+  renderScheduledHeaderAndPills();
+
   const container = document.getElementById('scheduled-tasks-container');
   if (!container) return;
 
-  const tasks = window.appState.getTasks().filter(t => t.isPending);
+  const activeDateStr = formatScheduledDateStr(selectedScheduledDate);
+  const tasks = window.appState.getTasks().filter(t => t.isPending && t.date === activeDateStr);
   container.innerHTML = '';
 
   if (tasks.length === 0) {
@@ -70,16 +133,6 @@ function setupScheduledInteractions() {
       if (modal) modal.classList.add('open');
     });
   }
-
-  // Day pill selection on Scheduled page
-  const dayPills = document.querySelectorAll('#scheduled-day-pills .day-pill-item');
-  dayPills.forEach(pill => {
-    pill.addEventListener('click', () => {
-      dayPills.forEach(p => p.classList.remove('active'));
-      pill.classList.add('active');
-      renderScheduledPage();
-    });
-  });
 }
 
 window.renderScheduledPage = renderScheduledPage;

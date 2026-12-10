@@ -22,7 +22,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. Navigation Setup
   setupNavigationRouting();
-  setupProfileThemeToggle();
+  setupProfileInteractions();
+
+  // 4. Update Jar Date Label to Today
+  const jarDateEl = document.getElementById('jar-date-label');
+  if (jarDateEl) {
+    const now = new Date();
+    const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+    const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const d = now.getDate();
+    const s = (d > 3 && d < 21) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[d % 10] || 'th');
+    jarDateEl.textContent = `${days[now.getDay()]}. ${d}${s} ${months[now.getMonth()]}`;
+  }
 });
 
 function navigateToScreen(screenId) {
@@ -83,13 +94,77 @@ function setupNavigationRouting() {
   });
 }
 
-// Profile avatar click toggles between Day Mode and Night Sanctuary Mode
-function setupProfileThemeToggle() {
+// Profile avatar: single click -> Profile modal; double-click or 2s long press -> Toggle Day/Night Mode
+function setupProfileInteractions() {
+  const profileModal = document.getElementById('modal-profile');
+  const closeProfileBtn = document.getElementById('btn-close-profile');
+  const modeLabel = document.getElementById('profile-mode-label');
+
+  function updateModeLabel() {
+    if (!modeLabel) return;
+    const isNight = window.appState.getTheme() === 'night';
+    modeLabel.textContent = isNight ? 'Night Sanctuary (Dark)' : 'Daytime (Warm Paper)';
+  }
+
+  function toggleTheme() {
+    const currentTheme = window.appState.getTheme();
+    const nextTheme = currentTheme === 'day' ? 'night' : 'day';
+    window.appState.setTheme(nextTheme);
+    updateModeLabel();
+  }
+
+  if (closeProfileBtn && profileModal) {
+    closeProfileBtn.addEventListener('click', () => {
+      profileModal.classList.remove('open');
+    });
+    profileModal.addEventListener('click', (e) => {
+      if (e.target === profileModal) profileModal.classList.remove('open');
+    });
+  }
+
   document.querySelectorAll('.profile-avatar').forEach(avatar => {
+    let pressTimer = null;
+    let longPressTriggered = false;
+    let clickTimeout = null;
+
+    const startPress = () => {
+      longPressTriggered = false;
+      pressTimer = setTimeout(() => {
+        longPressTriggered = true;
+        toggleTheme();
+      }, 2000);
+    };
+
+    const cancelPress = () => {
+      if (pressTimer) {
+        clearTimeout(pressTimer);
+        pressTimer = null;
+      }
+    };
+
+    avatar.addEventListener('mousedown', startPress);
+    avatar.addEventListener('touchstart', startPress, { passive: true });
+    avatar.addEventListener('mouseup', cancelPress);
+    avatar.addEventListener('mouseleave', cancelPress);
+    avatar.addEventListener('touchend', cancelPress);
+
+    avatar.addEventListener('dblclick', (e) => {
+      e.preventDefault();
+      if (clickTimeout) {
+        clearTimeout(clickTimeout);
+        clickTimeout = null;
+      }
+      toggleTheme();
+    });
+
     avatar.addEventListener('click', () => {
-      const currentTheme = window.appState.getTheme();
-      const nextTheme = currentTheme === 'day' ? 'night' : 'day';
-      window.appState.setTheme(nextTheme);
+      if (longPressTriggered) return;
+      if (clickTimeout) return;
+      clickTimeout = setTimeout(() => {
+        clickTimeout = null;
+        updateModeLabel();
+        if (profileModal) profileModal.classList.add('open');
+      }, 250);
     });
   });
 }
