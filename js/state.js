@@ -206,6 +206,14 @@ class AppState {
   }
 
   init() {
+    const CURRENT_VERSION = 'v3';
+    const savedVersion = localStorage.getItem('sanctuary_data_version');
+    if (savedVersion !== CURRENT_VERSION) {
+      localStorage.setItem(STORAGE_KEYS.JAR_NOTES, JSON.stringify(INITIAL_DATA.jarNotes));
+      localStorage.setItem(STORAGE_KEYS.JOURNAL_ENTRIES, JSON.stringify(INITIAL_DATA.journalEntries));
+      localStorage.setItem('sanctuary_data_version', CURRENT_VERSION);
+    }
+
     if (!localStorage.getItem(STORAGE_KEYS.TASKS)) {
       localStorage.setItem(STORAGE_KEYS.TASKS, JSON.stringify(INITIAL_DATA.tasks));
     }
