@@ -186,7 +186,7 @@ const INITIAL_DATA = {
       fullDate: '16 OCT 2026',
       title: 'a happy dae',
       snippet: 'Fresh flowers, good vibes, and taking a quiet moment to appreciate how far I have come.',
-      mediaUrl: 'assets/happy-day.jpg',
+      mediaUrl: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=80',
       mediaType: 'Photo'
     }
   ],
@@ -206,7 +206,7 @@ class AppState {
   }
 
   init() {
-    const CURRENT_VERSION = 'v5';
+    const CURRENT_VERSION = 'v6';
     const savedVersion = localStorage.getItem('sanctuary_data_version');
     if (savedVersion !== CURRENT_VERSION) {
       localStorage.setItem(STORAGE_KEYS.JAR_NOTES, JSON.stringify(INITIAL_DATA.jarNotes));
