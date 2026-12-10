@@ -1,4 +1,4 @@
-# Work-Study-Life Web Sanctuary
+# dailie — Work-Study-Life Web Sanctuary
 
 > An editorial, responsive web application bridging high-focus daily productivity with evening reflection and emotional wellness. Designed for young adults, students, and professionals (ages 18–32) navigating cognitive overload, erratic routines, and burnout.
 
