@@ -166,7 +166,7 @@ const INITIAL_DATA = {
       fullDate: '10 OCT 2026',
       title: 'bday',
       snippet: 'Celebrated with my favorite people, cake, flowers, and warm candlelight. Feeling so loved and grateful for another year.',
-      mediaUrl: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=400&q=80',
+      mediaUrl: 'assets/bday.jpg',
       mediaType: 'Photo'
     },
     {
@@ -176,7 +176,7 @@ const INITIAL_DATA = {
       fullDate: '15 OCT 2026',
       title: 'diwali',
       snippet: 'Dressed up, lit diyas, and spent the evening surrounded by laughter, warmth, and festive lights.',
-      mediaUrl: 'https://images.unsplash.com/photo-1574265935249-7121b33f5a4a?auto=format&fit=crop&w=400&q=80',
+      mediaUrl: 'assets/diwali.jpg',
       mediaType: 'Photo'
     },
     {
@@ -186,8 +186,8 @@ const INITIAL_DATA = {
       fullDate: '16 OCT 2026',
       title: 'a happy dae',
       snippet: 'Fresh flowers, good vibes, and taking a quiet moment to appreciate how far I have come.',
-      mediaUrl: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=80',
-      mediaType: 'Video'
+      mediaUrl: 'assets/happy-day.jpg',
+      mediaType: 'Photo'
     }
   ],
 
@@ -206,7 +206,7 @@ class AppState {
   }
 
   init() {
-    const CURRENT_VERSION = 'v4';
+    const CURRENT_VERSION = 'v5';
     const savedVersion = localStorage.getItem('sanctuary_data_version');
     if (savedVersion !== CURRENT_VERSION) {
       localStorage.setItem(STORAGE_KEYS.JAR_NOTES, JSON.stringify(INITIAL_DATA.jarNotes));
