@@ -51,15 +51,17 @@ function renderMainWeekStrip() {
   monday.setDate(selectedMainDate.getDate() + diffToMonday);
 
   const selectedStr = formatDateStr(selectedMainDate);
+  const todayStr = formatDateStr(new Date());
   weekRow.innerHTML = '';
 
   for (let i = 0; i < 7; i++) {
     const dayObj = new Date(monday);
     dayObj.setDate(monday.getDate() + i);
     const dayStr = formatDateStr(dayObj);
+    const isPast = dayStr < todayStr;
 
     const pill = document.createElement('div');
-    pill.className = `day-pill-item ${dayStr === selectedStr ? 'active' : ''}`;
+    pill.className = `day-pill-item ${dayStr === selectedStr ? 'active' : ''} ${isPast && dayStr !== selectedStr ? 'is-past' : ''}`;
     pill.innerHTML = `
       <span class="day-name">${dayNamesShort[dayObj.getDay()]}</span>
       <span class="day-number">${dayObj.getDate()}</span>
@@ -86,12 +88,6 @@ function renderMainAgenda() {
   container.innerHTML = '';
 
   if (tasks.length === 0) {
-    container.innerHTML = `
-      <div style="text-align: center; padding: 32px 16px; color: var(--text-secondary);">
-        <p style="font-family: var(--font-editorial); font-size: 16px; margin-bottom: 6px;">A clean slate for this day.</p>
-        <p style="font-size: 12px;">Tap the (+) button below to add your priority tasks.</p>
-      </div>
-    `;
     return;
   }
 

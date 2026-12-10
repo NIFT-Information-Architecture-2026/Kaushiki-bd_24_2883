@@ -31,6 +31,7 @@ function renderScheduledHeaderAndPills() {
   }
 
   const today = new Date();
+  const todayStr = formatScheduledDateStr(today);
   const selectedStr = formatScheduledDateStr(selectedScheduledDate);
   pillsContainer.innerHTML = '';
 
@@ -40,18 +41,20 @@ function renderScheduledHeaderAndPills() {
     dayObj.setDate(today.getDate() + offset);
     const dayStr = formatScheduledDateStr(dayObj);
     const isActive = dayStr === selectedStr;
+    const isPast = dayStr < todayStr;
 
     const pill = document.createElement('div');
     pill.className = `day-pill-item ${isActive ? 'active' : ''}`;
     pill.style.cssText = `
-      border: 1px solid var(--border-subtle);
+      border: 1px solid ${isActive ? 'var(--accent-day)' : 'var(--border-subtle)'};
       padding: 6px 8px;
       border-radius: var(--radius-sm);
-      ${isActive ? 'background-color: var(--soft-tint, #EBE1D3); border-color: var(--border-hover);' : 'background-color: var(--surface-card);'}
+      background-color: ${isActive ? 'var(--accent-day)' : 'var(--surface-card)'};
+      opacity: ${isPast && !isActive ? '0.5' : '1'};
     `;
     pill.innerHTML = `
-      <span class="day-name">${dayNamesShort[dayObj.getDay()]}</span>
-      <span style="font-size: 13px; font-weight: 700; color: var(--text-primary);">${dayObj.getDate()}</span>
+      <span class="day-name" style="color: ${isActive ? 'rgba(255,255,255,0.85)' : 'var(--text-secondary)'};">${dayNamesShort[dayObj.getDay()]}</span>
+      <span style="font-size: 13px; font-weight: 700; color: ${isActive ? '#FFFFFF' : 'var(--text-primary)'};">${dayObj.getDate()}</span>
     `;
 
     pill.addEventListener('click', () => {
@@ -70,14 +73,16 @@ function renderScheduledPage() {
   if (!container) return;
 
   const activeDateStr = formatScheduledDateStr(selectedScheduledDate);
-  const tasks = window.appState.getTasks().filter(t => t.isPending && t.date === activeDateStr);
+  // Show tasks scheduled for this date, plus any uncompleted tasks rolled over from earlier dates
+  const tasks = window.appState.getTasks().filter(t =>
+    t.date === activeDateStr || (!t.isCompleted && t.date < activeDateStr)
+  );
   container.innerHTML = '';
 
   if (tasks.length === 0) {
     container.innerHTML = `
       <div style="text-align: center; padding: 32px 16px; color: var(--text-secondary);">
-        <p style="font-family: var(--font-editorial); font-size: 16px; margin-bottom: 6px;">No pending or leftover items!</p>
-        <p style="font-size: 12px;">Tasks uncompleted at day's end gracefully roll over here.</p>
+        <p style="font-family: var(--font-editorial); font-size: 16px;">No pending tasks for the day</p>
       </div>
     `;
     return;

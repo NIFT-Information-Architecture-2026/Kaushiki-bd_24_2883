@@ -38,12 +38,12 @@
   width: 36px;
   height: 36px;
   border-radius: var(--radius-full);
-  background-color: var(--border-subtle);
+  background-color: var(--soft-tint, #EBE1D3);
   border: 1.5px solid var(--border-hover);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-primary);
+  color: var(--accent-day);
   font-weight: 600;
   cursor: pointer;
   overflow: hidden;
@@ -116,13 +116,21 @@
   transition: var(--transition-smooth);
 }
 
+.day-pill-item.is-past {
+  opacity: 0.45;
+}
+
 .day-pill-item.active .day-number {
   background-color: var(--accent-day);
   color: #FFFFFF;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
-body.theme-night .day-pill-item.active .day-number {
+body.theme-night .day-pill-item.is-past {
+  opacity: 0.45;
+}
+
+.day-pill-item.active .day-number {
   background-color: var(--accent-glow-night);
   color: #181412;
 }

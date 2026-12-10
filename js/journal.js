@@ -5,6 +5,32 @@
 
 let activeJournalTab = 'list'; // 'list' (default), 'media', 'calendar'
 let activeMediaFilter = 'All';  // 'All', 'Photo', 'Video'
+let journalCalYear = 2026;
+let journalCalMonth = 9; // October (0-indexed)
+
+function openJournalDetail(entry) {
+  const modal = document.getElementById('modal-journal-detail');
+  if (!modal || !entry) return;
+
+  const dateEl = document.getElementById('journal-detail-date');
+  const titleEl = document.getElementById('journal-detail-title');
+  const bodyEl = document.getElementById('journal-detail-body');
+  const mediaWrap = document.getElementById('journal-detail-media-wrap');
+  const imgEl = document.getElementById('journal-detail-img');
+
+  if (dateEl) dateEl.textContent = entry.fullDate || `${entry.dateNum} OCT 2026`;
+  if (titleEl) titleEl.textContent = entry.title || '';
+  if (bodyEl) bodyEl.textContent = entry.snippet || '';
+
+  if (entry.mediaUrl && mediaWrap && imgEl) {
+    imgEl.src = entry.mediaUrl;
+    mediaWrap.style.display = 'block';
+  } else if (mediaWrap) {
+    mediaWrap.style.display = 'none';
+  }
+
+  modal.classList.add('open');
+}
 
 function setupJournal() {
   const tabBtns = document.querySelectorAll('.journal-segmented-control .segment-btn');
@@ -38,6 +64,15 @@ function setupJournal() {
   if (closeEntryModalBtn && entryModal) {
     closeEntryModalBtn.addEventListener('click', () => {
       entryModal.classList.remove('open');
+    });
+  }
+
+  const detailModal = document.getElementById('modal-journal-detail');
+  const closeDetailBtn = document.getElementById('btn-close-journal-detail');
+  if (closeDetailBtn && detailModal) {
+    closeDetailBtn.addEventListener('click', () => detailModal.classList.remove('open'));
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) detailModal.classList.remove('open');
     });
   }
 
@@ -120,6 +155,7 @@ function renderJournalList() {
       </div>
       ${entry.mediaUrl ? `<img src="${entry.mediaUrl}" alt="Journal Thumbnail" class="journal-media-thumb" loading="lazy">` : ''}
     `;
+    card.addEventListener('click', () => openJournalDetail(entry));
     container.appendChild(card);
   });
 }
@@ -172,33 +208,47 @@ function renderJournalMedia() {
         <span style="font-size: 9px; opacity: 0.8; text-transform: uppercase;">${item.mediaType}</span>
       </div>
     `;
+    card.addEventListener('click', () => openJournalDetail(item));
     container.appendChild(card);
   });
 }
 
-// 3. Calendar View (Thumbnails on dates with entries)
+// 3. Calendar View (Thumbnails on dates with entries + Month Arrows)
 function renderJournalCalendarView() {
   const container = document.getElementById('journal-calendar-months-container');
   if (!container) return;
 
+  const monthNames = [
+    'JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE',
+    'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'
+  ];
+
   const entries = window.appState.getJournalEntries();
   const entryDateMap = {};
   entries.forEach(e => {
-    entryDateMap[e.dateNum] = e.mediaUrl;
+    entryDateMap[String(Number(e.dateNum))] = e;
   });
+
+  const firstDayIndex = new Date(journalCalYear, journalCalMonth, 1).getDay();
+  const adjustedFirstDay = (firstDayIndex === 0) ? 6 : firstDayIndex - 1;
+  const daysInMonth = new Date(journalCalYear, journalCalMonth + 1, 0).getDate();
 
   container.innerHTML = `
     <div style="margin-bottom: 24px;">
-      <h3 style="font-family: var(--font-editorial); font-size: 17px; margin-bottom: 12px; padding: 0 4px;">OCTOBER 2026</h3>
+      <div class="calendar-month-header" style="padding: 4px 0 12px; margin-bottom: 8px;">
+        <button id="btn-journal-prev-month" class="month-nav-btn" aria-label="Previous Month">‹</button>
+        <span class="font-editorial" style="font-size: 17px; font-weight: 700; letter-spacing: 0.05em;">${monthNames[journalCalMonth]} ${journalCalYear}</span>
+        <button id="btn-journal-next-month" class="month-nav-btn" aria-label="Next Month">›</button>
+      </div>
       <div class="calendar-grid" style="padding: 0;">
         ${['M','T','W','T','F','S','S'].map(d => `<div class="calendar-weekday-label">${d}</div>`).join('')}
-        ${Array.from({length: 3}, () => '<div class="calendar-day-cell empty"></div>').join('')}
-        ${Array.from({length: 31}, (_, i) => {
+        ${Array.from({length: adjustedFirstDay}, () => '<div class="calendar-day-cell empty"></div>').join('')}
+        ${Array.from({length: daysInMonth}, (_, i) => {
           const day = i + 1;
-          const bgImg = entryDateMap[String(day)];
-          if (bgImg) {
+          const entry = entryDateMap[String(day)];
+          if (entry && entry.mediaUrl) {
             return `
-              <div class="calendar-day-cell" style="background-image: url('${bgImg}'); background-size: cover; background-position: center; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); font-weight: 700;">
+              <div class="calendar-day-cell journal-cal-entry" data-entry-id="${entry.id}" style="background-image: url('${entry.mediaUrl}'); background-size: cover; background-position: center; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.8); font-weight: 700; cursor: pointer;">
                 ${day}
               </div>
             `;
@@ -208,6 +258,30 @@ function renderJournalCalendarView() {
       </div>
     </div>
   `;
+
+  const prevBtn = document.getElementById('btn-journal-prev-month');
+  const nextBtn = document.getElementById('btn-journal-next-month');
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      journalCalMonth--;
+      if (journalCalMonth < 0) { journalCalMonth = 11; journalCalYear--; }
+      renderJournalCalendarView();
+    });
+  }
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      journalCalMonth++;
+      if (journalCalMonth > 11) { journalCalMonth = 0; journalCalYear++; }
+      renderJournalCalendarView();
+    });
+  }
+
+  container.querySelectorAll('.journal-cal-entry').forEach(cell => {
+    cell.addEventListener('click', () => {
+      const entry = entries.find(e => e.id === cell.dataset.entryId);
+      if (entry) openJournalDetail(entry);
+    });
+  });
 }
 
 window.setupJournal = setupJournal;

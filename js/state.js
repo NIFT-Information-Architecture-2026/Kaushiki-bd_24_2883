@@ -118,27 +118,43 @@ const INITIAL_DATA = {
   jarNotes: [
     {
       id: 'jar-1',
-      heading: 'Great Critique Session',
-      body: 'Professors loved the sustainable packaging concept and typography choices in studio today!',
+      heading: 'For Happy',
+      body: "I told you, you are enough, you are vibey, you are everything a person would need. Some people just don't deserve you and that's okay, the people who are with you right now are the people who will always be there with you. Love them, cherish them and always be good with them, and most importantly love yourself because no one can love you the way you can. You are the best person you can have. So go girl! Go do your skin care, dress yourself up, study, make yourself independent and then go out looking like a total bad bitch, why? Oh cause they are ones who are respected and people die to be like. LOVE YOURSELF. ITS ALWAYS GONNA BE YOU.",
       mood: 'Happy',
       color: '#FDF1BA',
-      date: '5th Oct, 2026'
+      date: '10th Dec, 2026'
     },
     {
       id: 'jar-2',
-      heading: 'Studio Progress',
-      body: 'Finally mastered the complex weave pattern and solved the lighting in Blender.',
+      heading: 'For Thankful',
+      body: "For the good times, the hard times, and everything in between. For the moments that made me laugh until I couldn't breathe, and the ones that cracked me open just enough to grow. For the people who stayed, the people who left, and the lessons both left behind. For the quiet mornings, the unexpected turns, and all the ordinary moments that quietly became part of my story. Because one day, all of this will be a memory. And when I look back, I don't want to remember a perfect life. I just want to remember that I was here, that I felt it all, and that I truly lived it.",
       mood: 'Thankful',
       color: '#E8DCF4',
-      date: '9th Oct, 2026'
+      date: '10th Dec, 2026'
     },
     {
       id: 'jar-3',
-      heading: 'Took a Breath & Handled the Stress',
-      body: 'Chore backlog felt heavy, took a 10-minute walk, brewed chamomile tea, and got right back on track.',
+      heading: 'For Angry',
+      body: "You're not failing. You're just exhausted. Your brain is tired from carrying everything at once. It's okay to rest. It's okay to let go -for a moment, or for as long as you need. You don't have to do it all right now",
       mood: 'Angry',
-      color: '#D2E7D6', // Pastel Sage Green
-      date: '10th Oct, 2026'
+      color: '#D2E7D6',
+      date: '10th Dec, 2026'
+    },
+    {
+      id: 'jar-4',
+      heading: 'For Lonely',
+      body: "i still remember the day how my closses ones came over mile when i really needed them, and that made me so happy that i'm not alone and atleast i got true people on my back.",
+      mood: 'Lonely',
+      color: '#FAD4DF',
+      date: '10th Dec, 2026'
+    },
+    {
+      id: 'jar-5',
+      heading: 'For Sad',
+      body: "let it out. go ahead. you don't deserve whats happening to you, but that doesn't mean you should stop being nice. you can find joy in spreading it to others. talk to God, only he knows what your going through. no one else can really help u except God. and while some may find it fun to bring u down, it's slowly destroying your soul. listen to music. take a shower. jam out not to sad music to happy hyped music. take a shower. read a book. take a break from your phone. doodle. write a to-do list. write in your bullet journal. cry into someone's arm. you've got this! your going to be okay and in a year it won't matter as long as you learn to get yourself together back together. you have a lot of people in your life who love you <3",
+      mood: 'Sad',
+      color: '#D6E6F8',
+      date: '10th Dec, 2026'
     }
   ],
 
@@ -148,9 +164,9 @@ const INITIAL_DATA = {
       dateDay: 'SAT',
       dateNum: '10',
       fullDate: '10 OCT 2026',
-      title: 'Quiet Saturday Coffee & Sketching',
-      snippet: 'Woke up without an alarm, visited the local café, worked on moodboards for 3 uninterrupted hours.',
-      mediaUrl: 'https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=400&q=80',
+      title: 'bday',
+      snippet: 'Celebrated with my favorite people, cake, flowers, and warm candlelight. Feeling so loved and grateful for another year.',
+      mediaUrl: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=400&q=80',
       mediaType: 'Photo'
     },
     {
@@ -158,9 +174,9 @@ const INITIAL_DATA = {
       dateDay: 'THRU',
       dateNum: '15',
       fullDate: '15 OCT 2026',
-      title: 'Mid-term Review & Deep Focus',
-      snippet: 'Presented the information architecture blueprint. Received high praise for the dual-mode sanctuary idea.',
-      mediaUrl: 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=400&q=80',
+      title: 'diwali',
+      snippet: 'Dressed up, lit diyas, and spent the evening surrounded by laughter, warmth, and festive lights.',
+      mediaUrl: 'https://images.unsplash.com/photo-1574265935249-7121b33f5a4a?auto=format&fit=crop&w=400&q=80',
       mediaType: 'Photo'
     },
     {
@@ -168,9 +184,9 @@ const INITIAL_DATA = {
       dateDay: 'FRI',
       dateNum: '16',
       fullDate: '16 OCT 2026',
-      title: 'Behind the Scenes: Editorial Fashion Shoot',
-      snippet: 'Lighting setups, fabric textures, model styling, and curating film stills from the studio floor.',
-      mediaUrl: 'https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=400&q=80',
+      title: 'a happy dae',
+      snippet: 'Fresh flowers, good vibes, and taking a quiet moment to appreciate how far I have come.',
+      mediaUrl: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=80',
       mediaType: 'Video'
     }
   ],
