@@ -118,7 +118,7 @@ const INITIAL_DATA = {
   jarNotes: [
     {
       id: 'jar-1',
-      heading: 'For Happy',
+      heading: 'Always Gonna Be You',
       body: "I told you, you are enough, you are vibey, you are everything a person would need. Some people just don't deserve you and that's okay, the people who are with you right now are the people who will always be there with you. Love them, cherish them and always be good with them, and most importantly love yourself because no one can love you the way you can. You are the best person you can have. So go girl! Go do your skin care, dress yourself up, study, make yourself independent and then go out looking like a total bad bitch, why? Oh cause they are ones who are respected and people die to be like. LOVE YOURSELF. ITS ALWAYS GONNA BE YOU.",
       mood: 'Happy',
       color: '#FDF1BA',
@@ -126,7 +126,7 @@ const INITIAL_DATA = {
     },
     {
       id: 'jar-2',
-      heading: 'For Thankful',
+      heading: 'Every Moment That Made Me',
       body: "For the good times, the hard times, and everything in between. For the moments that made me laugh until I couldn't breathe, and the ones that cracked me open just enough to grow. For the people who stayed, the people who left, and the lessons both left behind. For the quiet mornings, the unexpected turns, and all the ordinary moments that quietly became part of my story. Because one day, all of this will be a memory. And when I look back, I don't want to remember a perfect life. I just want to remember that I was here, that I felt it all, and that I truly lived it.",
       mood: 'Thankful',
       color: '#E8DCF4',
@@ -134,7 +134,7 @@ const INITIAL_DATA = {
     },
     {
       id: 'jar-3',
-      heading: 'For Angry',
+      heading: "It's Okay to Rest",
       body: "You're not failing. You're just exhausted. Your brain is tired from carrying everything at once. It's okay to rest. It's okay to let go -for a moment, or for as long as you need. You don't have to do it all right now",
       mood: 'Angry',
       color: '#D2E7D6',
@@ -142,7 +142,7 @@ const INITIAL_DATA = {
     },
     {
       id: 'jar-4',
-      heading: 'For Lonely',
+      heading: 'True People On My Back',
       body: "i still remember the day how my closses ones came over mile when i really needed them, and that made me so happy that i'm not alone and atleast i got true people on my back.",
       mood: 'Lonely',
       color: '#FAD4DF',
@@ -150,7 +150,7 @@ const INITIAL_DATA = {
     },
     {
       id: 'jar-5',
-      heading: 'For Sad',
+      heading: "You've Got This <3",
       body: "let it out. go ahead. you don't deserve whats happening to you, but that doesn't mean you should stop being nice. you can find joy in spreading it to others. talk to God, only he knows what your going through. no one else can really help u except God. and while some may find it fun to bring u down, it's slowly destroying your soul. listen to music. take a shower. jam out not to sad music to happy hyped music. take a shower. read a book. take a break from your phone. doodle. write a to-do list. write in your bullet journal. cry into someone's arm. you've got this! your going to be okay and in a year it won't matter as long as you learn to get yourself together back together. you have a lot of people in your life who love you <3",
       mood: 'Sad',
       color: '#D6E6F8',
@@ -206,7 +206,7 @@ class AppState {
   }
 
   init() {
-    const CURRENT_VERSION = 'v3';
+    const CURRENT_VERSION = 'v4';
     const savedVersion = localStorage.getItem('sanctuary_data_version');
     if (savedVersion !== CURRENT_VERSION) {
       localStorage.setItem(STORAGE_KEYS.JAR_NOTES, JSON.stringify(INITIAL_DATA.jarNotes));
